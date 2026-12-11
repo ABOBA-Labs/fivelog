@@ -17,6 +17,7 @@ server_scripts {
     'server/discord.lua',
     'server/sources.lua',
     'server/combat.lua',
+    'server/product.lua',
 }
 
 client_script 'client/main.lua'

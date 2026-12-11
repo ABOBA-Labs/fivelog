@@ -12,31 +12,25 @@ Config.keep = {
 -- What gets logged. Set one to false to stop recording it.
 Config.record = {
     joins = true,
-    chat = true,
-    deaths = true,
-    damage = true,
+    chat = false,
+    deaths = false,
+    damage = false,
     money = true,
     items = true,
     vehicles = true,
-    resources = true,
+    resources = false,
+    product = true,
 }
 
--- Where each kind is posted on Discord.
---   false               not posted, only kept in the database
---   'https://...'       a Discord webhook
---   any other name      a channel from fivecord's Config.logs. Names fivecord
---                       doesn't have go to its default channel.
--- fivecord already posts joins, deaths, chat and resources, so they're off here.
--- Without fivecord, give them a webhook if you want them on Discord.
 Config.discord = {
     joins = false,
     deaths = false,
     chat = false,
     resources = false,
     damage = false,
-    money = 'money',
-    items = 'items',
-    vehicles = 'vehicles',
+    money = false,
+    items = false,
+    vehicles = false,
 }
 
 -- Money changes smaller than this are kept but not posted.
