@@ -10,6 +10,10 @@ Config.keep = {
 }
 
 -- What gets logged. Set one to false to stop recording it.
+-- Privacy & QA isolation options (ABOBA RP)
+Config.minimizePii = true
+Config.recordCoords = false
+
 Config.record = {
     joins = true,
     chat = false,
@@ -19,7 +23,8 @@ Config.record = {
     items = true,
     vehicles = true,
     resources = false,
-    product = true,
+    character = true,
+    job = true,
 }
 
 Config.discord = {

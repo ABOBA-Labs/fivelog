@@ -16,8 +16,8 @@ function Log.person(src)
     for i = 0, GetNumPlayerIdentifiers(src) - 1 do
         local id = GetPlayerIdentifier(src, i)
         if id and not id:find('^ip:') then
-            p.identifiers[#p.identifiers + 1] = id
             if id:find('^license:') and not p.license then p.license = id end
+            if not Config.minimizePii then p.identifiers[#p.identifiers + 1] = id end
         end
     end
     p.license = p.license or p.identifiers[1]
@@ -45,9 +45,10 @@ end
 -- One log line. `src` is who did it, `opts.target` who it was done to.
 --   Log.add('items', 3, 'Bob gave 2x Water to Al', { target = 7, data = { item = 'water', count = 2 } })
 function Log.add(kind, src, text, opts)
+    if GetConvar('aboba:env', 'play') == 'test' and GetConvar('aboba:integration', 'false') ~= 'true' then return end
     opts = opts or {}
     local p, t = Log.person(src), Log.person(opts.target)
-    local pos = opts.pos or where(p and p.src)
+    local pos = Config.recordCoords and (opts.pos or where(p and p.src)) or nil
 
     local entry = {
         at = os.time(),

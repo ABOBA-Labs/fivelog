@@ -31,7 +31,13 @@ AddEventHandler('playerJoining', function()
     local src = source
     local p = Log.person(src)
     if not p or not R.joins then return end
-    Log.add('joins', src, ('%s joined'):format(p.name), { data = { identifiers = p.identifiers } })
+    Log.add('joins', src, ('%s joined'):format(p.name), { data = Config.minimizePii and nil or { identifiers = p.identifiers } })
+end)
+
+AddEventHandler('QBCore:Server:PlayerLoaded', function(Player)
+    local pd = Player and Player.PlayerData
+    if not R.character or type(pd) ~= 'table' or type(pd.citizenid) ~= 'string' then return end
+    Log.add('character', pd.source, ('character %s loaded'):format(pd.citizenid), { data = { citizenid = pd.citizenid } })
 end)
 
 AddEventHandler('playerDropped', function(reason)
@@ -76,6 +82,10 @@ local function moneyLog(src, account, change, reason, set)
         data = { account = account, change = change, set = set or nil, reason = reason },
         post = math.abs(change) >= Config.moneyPostMin,
     })
+    local r = type(reason) == 'string' and reason:lower() or ''
+    if R.job and change > 0 and (r == 'taxi' or r == 'garbage' or r == 'trucker' or r == 'delivery' or r == 'fishing' or r == 'tow' or r == 'recycle' or r == 'mining' or r == 'crafting') then
+        Log.add('job', src, ('%s completed %s (%s)'):format(p.name, r, money(change)), { data = { job = r, amount = change } })
+    end
 end
 
 AddEventHandler('QBCore:Server:OnMoneyChange', function(src, account, amount, action, reason)
