@@ -44,7 +44,8 @@ AddEventHandler('playerDropped', function(reason)
     local src = tonumber(source)
     local p = Log.people[src]
     if p and R.joins then
-        Log.add('joins', src, ('%s left after %s: %s'):format(p.name, duration(os.time() - p.joined), reason or 'no reason'))
+        local dur = math.max(0, os.time() - p.joined)
+        Log.add('joins', src, ('%s left after %s: %s'):format(p.name, duration(dur), reason or 'no reason'), { data = { durationSec = dur, reason = reason } })
     end
     Log.people[src] = nil
     Log.recent[src] = nil
